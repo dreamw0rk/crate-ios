@@ -51,6 +51,12 @@ struct CrateApp: App {
                 .environment(jit)
                 .environment(runner)
                 .environment(installer)
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+                    runner.display.setForeground(false)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                    runner.display.setForeground(true)
+                }
         }
     }
 }
